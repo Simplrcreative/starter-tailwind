@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Starter</title>
+        <meta charset="UTF-8">
+        <meta http-equiv="Cache-Control" content="no-store" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@1..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+        <link rel="preload" href="css/fonts.css" as="style">
+        <link rel="stylesheet" href="css/fonts.css">
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+
+    <body class="nav-closed">
+        <div class="wrapper" data-barba="wrapper">
+            <main data-barba="container" data-barba-namespace="home">
+                <!-- TRANSITION LAYER -->
+                <div class="transition-layer"></div>
+                <!-- END TRANSITION LAYER -->
+
+                <!-- Hero Section -->
+                <div class="flex items-center justify-between p-4 bg-red-500 m-5">
+                    <div>
+                        <h1 class="text-4xl font-bold text-white mb-2">Heading</h1>
+                        <p class="text-red-100">This is a subtitle with lighter text</p>
+                    </div>
+                </div>
+
+                <!-- Card Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                        <div class="p-6">
+                            <h2 class="text-2xl font-semibold text-gray-800 mb-2">Card Title</h2>
+                            <p class="text-gray-600">Some content goes here with a nice gray color.</p>
+                            <button class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                        <div class="p-6">
+                            <h2 class="text-2xl font-semibold text-gray-800 mb-2">Features</h2>
+                            <ul class="space-y-2">
+                                <li class="flex items-center text-gray-600">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                                    Feature 1
+                                </li>
+                                <li class="flex items-center text-gray-600">
+                                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                                    Feature 2
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h2 class="text-2xl font-semibold text-gray-800">Stats</h2>
+                                <span class="bg-purple-100 text-purple-800 text-sm font-medium px-2.5 py-0.5 rounded">New</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-purple-600 h-2.5 rounded-full" style="width: 75%"></div>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-blue-600 h-2.5 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <!-- END MAIN -->
+        </div>
+        <!-- END WRAPPER -->
+        
+        <script src="/js/all.js"></script>
+        <script src="/js/main.js"></script> 
+    </body>
+</html>
