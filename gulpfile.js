@@ -26,8 +26,9 @@ var browserSync  = require( 'browser-sync' ).create();
 // Project related variables
 var mainDir		 = '/';
 
-var styleSRC     = 'css/main.css';
-var styleURL     = 'css';
+var styleSRC     = 'css/tailwind.css'; // Source file
+var styleURL     = 'css'; // Output directory
+var styleOUT     = 'style.css'; // Output filename
 var mapURL       = '';
 
 var jsSRC        = './js/_js/_plugins/*.js';
@@ -42,13 +43,31 @@ var jsWatch3     = 'js/modules/**/*.js';
 
 // Tasks
 function browser_sync() {
-	browserSync.init({
-		injectChanges: true,
-		ghostMode: false,
-		server: {
-			baseDir: './'
-		}
-	});
+    browserSync.init({
+        proxy: "localhost:8888/starter-tailwind",
+        port: 3000,
+        open: true,
+        notify: false,
+        injectChanges: true,
+        reloadDelay: 0,
+        reloadDebounce: 100,
+        files: [
+            './**/*.php',
+            './css/*.css',
+            './js/**/*.js'
+        ],
+        ghostMode: false,
+        codeSync: true,
+        snippetOptions: {
+            ignorePaths: "*.php"
+        },
+        middleware: function(req, res, next) {
+            res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+            res.setHeader('Pragma', 'no-cache');
+            res.setHeader('Expires', '0');
+            next();
+        }
+    });
 }
 
 function reload(done) {
@@ -57,13 +76,30 @@ function reload(done) {
 }
 
 function style(done) {
-	src( [ styleSRC ] )
-		.pipe( sourcemaps.init() )
-		.pipe( postCSS() )
-		.pipe( sourcemaps.write( mapURL ) )
-		.pipe( dest( styleURL ) )
-		.pipe( browserSync.stream() );
-	done();
+    return new Promise(resolve => {
+        console.log('Running style task...');
+        src( [ styleSRC ] )
+            .pipe( plumber({
+                errorHandler: function(err) {
+                    console.log('PostCSS Error:', err);
+                    this.emit('end');
+                }
+            }))
+            .pipe( sourcemaps.init() )
+            .pipe( postCSS() )
+            .pipe( rename(function(path) {
+                // Add timestamp as version
+                path.basename = styleOUT.replace('.css', '');
+                path.extname = '.css';
+            }))
+            .pipe( sourcemaps.write( mapURL ) )
+            .pipe( dest( styleURL ) )
+            .on('end', function() {
+                console.log('Style compilation complete');
+                browserSync.reload('*.css');
+                resolve();
+            });
+    });
 }
 
 function script(done) {
@@ -83,10 +119,24 @@ function triggerPlumber( src_file, dest_file ) {
 }
 
 function watch_files() {
-	watch(styleSRC, series(style));
-	watch(jsWatch, series(script, reload));
-	watch(jsWatch2, series(script, reload));
-	watch(jsWatch3, series(script, reload));
+    // Watch Tailwind CSS source file
+    watch(styleSRC, function(cb) {
+        console.log('Tailwind file changed');
+        style();
+        cb();
+    });
+    
+    // Watch PHP/HTML files
+    watch('./**/*.{php,html}', function(cb) {
+        console.log('PHP/HTML file changed');
+        style();
+        cb();
+    });
+
+    // Watch JS files
+    watch(jsWatch, series(script, reload));
+    watch(jsWatch2, series(script, reload));
+    watch(jsWatch3, series(script, reload));
 }
 
 task("style", style);

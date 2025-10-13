@@ -1,9 +1,12 @@
-//BASIC IMOPORTS
+//BASIC IMPORTS
 import { animationsText } from './modules/animations-text.js';
 import { lazyload } from './modules/lazyload.js';
 import { nav } from './modules/nav.js';
-import { buttons } from './modules/buttons.js';
-import { forms } from './modules/forms.js';
+//import { buttons } from './modules/buttons.js';
+//import { forms } from './modules/forms.js';
+
+
+console.log('[MAIN JS VER 1.0]');
 
 //NAV
 nav();
@@ -30,61 +33,7 @@ lenis.stop();
 document.addEventListener("DOMContentLoaded", function() {
     setTimeout(function() {
         document.body.classList.add("website-loaded");
-        const counter3 = document.querySelector(".counter-3");
-        for (let i = 0; i < 2; i++) {
-            for (let j = 0; j < 10; j++) {
-                const div = document.createElement("div");
-                div.className = "num";
-                div.textContent = j;
-                counter3.appendChild(div);
-            }
-        }
-        const finalDiv = document.createElement("div");
-        finalDiv.className = "num";
-        finalDiv.textContent = "0";
-        counter3.appendChild(finalDiv);
-        function animate(counter, duration, delay = 0) {
-            const numHeight = counter.querySelector(".num").clientHeight;
-            const totalDistance =
-                (counter.querySelectorAll(".num").length - 1) * numHeight;
-            gsap.to(counter, {
-                y: -totalDistance,
-                duration: duration / 2, 
-                delay: delay / 2,
-                ease: "power2.inOut",
-            });
-        }
-        animate(counter3, 2.5); 
-        animate(document.querySelector(".counter-2"), 3); 
-        animate(document.querySelector(".counter-1"), 1, 2); 
-        // Stagger the numbers odometer
-        gsap.to(".digit", {
-            top: "-150px",
-            stagger: {
-                amount: 0.09,
-            },
-            delay: 1.5,
-            duration: 1, 
-            ease: "power4.inOut",
-        });
-        // Move the number container up
-        gsap.to(".counter", {
-            top: '0%',
-            duration: 2, 
-            delay: 0,
-            ease: "power2.inOut",
-        });
-        // Swipe da loader up
-        gsap.to(".loader", {
-            scaleY: 0,
-            duration: 2, 
-            delay: 2,
-            ease: "power4.out",
-            onComplete: function () {
-                lenis.start();
-            },
-        });
-        
+        lenis.start(); // Start Lenis on initial page load
 
         gsap.from("[in]", {
             opacity: 0,
@@ -219,7 +168,7 @@ barba.hooks.enter ((data) => {
 barba.hooks.afterEnter ((data) => {
       
     lazyload();
-    buttons();
+    //buttons();
 
     setTimeout(() => {
         $('.autoplayVideo').each(function() {
@@ -324,13 +273,6 @@ barba.hooks.beforeLeave ((data) => {
     isFirstLoad = false;
 
     document.querySelector('html').classList.add('transitioning');
-
-    $('body').removeClass('body-menu-opened');
-    $('.main-nav').removeClass('menu-opened');
-    
-    $('.nav-holder').removeClass('nav-change');
-    $('.nav-holder').removeClass('nav-show');
-    $('.nav-holder').removeClass('nav-hide');
 
     setTimeout(() => {
         $('body').removeClass().addClass('website-loaded');

@@ -1,0 +1,25 @@
+.section {
+    /* Mobile first (default) */
+    @apply py-8; /* 30px equivalent */
+
+    /* Using @screen directive */
+    @screen sm { /* 640px+ */
+        @apply py-10; /* 40px equivalent */
+    }
+
+    @screen md { /* 768px+ */
+        @apply py-12; /* 48px equivalent */
+    }
+
+    @screen lg { /* 1024px+ */
+        @apply py-16; /* 64px equivalent */
+    }
+
+    @screen xl { /* 1280px+ */
+        @apply py-24; /* 96px equivalent */
+    }
+
+    @screen 2xl { /* 1536px+ */
+        @apply py-28; /* 112px equivalent */
+    }
+}

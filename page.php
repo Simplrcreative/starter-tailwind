@@ -1,12 +1,16 @@
 <?php 
     //HEADER
-    get_header();
-
+    include 'header.php';
+    
     //CONTENT
-    while(the_flexible_field("modules")):
-        get_template_part('inc/modules');
-    endwhile;
+    if (function_exists('the_flexible_field') ) {
+        if(the_flexible_field("modules")) {
+            while(the_flexible_field("modules")) {
+                get_template_part('inc/modules');
+            }
+        }
+    }
 
     //FOOTER
-    get_footer();
+    include 'footer.php';
 ?>

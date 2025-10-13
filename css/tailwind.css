@@ -1,0 +1,7 @@
+/* @import "./modules/layout.css"; */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles below this line */
